@@ -1,6 +1,6 @@
 <div align="center">
 
-![OneForDone — 自托管任务清单](docs/hero.svg)
+![OneForDone — 自托管任务清单](docs/hero.png)
 
 # OneForDone — 自托管任务清单
 

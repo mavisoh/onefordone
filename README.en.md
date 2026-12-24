@@ -1,6 +1,6 @@
 <div align="center">
 
-![OneForDone — self-hosted task list](docs/hero.svg)
+![OneForDone — self-hosted task list](docs/hero.png)
 
 # OneForDone — Self-Hosted Task List
 
