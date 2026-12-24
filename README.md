@@ -22,6 +22,16 @@ Android 客户端共用同一个 Node.js 后端，账号、多端增量同步、
 清单、习惯打卡、番茄专注、倒数日、提醒与 AI 助手都在你自己的机器上跑。
 不登录也能纯离线用，登录后自动多端同步。
 
+## ✨ 亮点
+
+| 🔒 自托管，数据自有 | 📱 多端同步 | 🧩 一个应用全搞定 |
+| --- | --- | --- |
+| 跑在你自己的服务器上，账号与数据不经第三方，备份就是备份一个数据卷 | Web / Android / Windows 三端共用同一后端，增量同步 + 实时推送，离线可用、断线自动补拉 | 任务与清单、日历（农历 / 节气 / 节假日）、习惯打卡、番茄专注、四象限、倒数日 |
+
+| 📥 轻松迁移 | 🐳 Docker 一键部署 | 👥 团队共享 |
+| --- | --- | --- |
+| 支持导入 TickTick / Todoist / Microsoft To Do 的备份，也可导出 CSV / Markdown | `docker compose up -d` 一条命令起服务端 + Web 前端 | 共享清单、邀请码、owner / admin / 成员角色与任务权限 |
+
 ![任务清单](docs/screenshots/tasks.png)
 
 ![日历](docs/screenshots/calendar.png)

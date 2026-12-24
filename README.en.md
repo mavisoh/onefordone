@@ -24,6 +24,16 @@ tracking, Pomodoro focus, countdowns, reminders, and an optional AI
 assistant all run on your own machine. It also works fully offline
 without an account; sign in and everything syncs.
 
+## ✨ Highlights
+
+| 🔒 Self-hosted, your data | 📱 Multi-device sync | 🧩 Everything in one app |
+| --- | --- | --- |
+| Runs on your own server — accounts and data never touch a third party; backing up is backing up one volume | Web / Android / Windows share one backend, with incremental sync and real-time push; offline-first with automatic catch-up | Tasks & lists, calendar (Chinese lunar calendar, solar terms, holidays), habit tracking, Pomodoro focus, Eisenhower matrix, countdowns |
+
+| 📥 Easy migration | 🐳 One-command Docker deploy | 👥 Team sharing |
+| --- | --- | --- |
+| Import backups from TickTick / Todoist / Microsoft To Do; export to CSV / Markdown | `docker compose up -d` brings up the server and web front end | Shared lists, invite codes, owner / admin / member roles with task permissions |
+
 ![Tasks](docs/screenshots/tasks.png)
 
 ![Calendar](docs/screenshots/calendar.png)
