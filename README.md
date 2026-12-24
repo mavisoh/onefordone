@@ -53,7 +53,7 @@ Android 客户端共用同一个 Node.js 后端，账号、多端增量同步、
 ## Docker 部署（一键）
 
 ```bash
-git clone https://github.com/<your-name>/onefordone.git
+git clone https://github.com/mavisoh/onefordone.git
 cd onefordone
 cp .env.example .env        # 改 ADMIN_TOKEN 等，见下方警告
 docker compose up -d

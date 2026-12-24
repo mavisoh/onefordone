@@ -59,7 +59,7 @@ without an account; sign in and everything syncs.
 ## Deploy with Docker
 
 ```bash
-git clone https://github.com/<your-name>/onefordone.git
+git clone https://github.com/mavisoh/onefordone.git
 cd onefordone
 cp .env.example .env        # set ADMIN_TOKEN etc. — see the warning below
 docker compose up -d
