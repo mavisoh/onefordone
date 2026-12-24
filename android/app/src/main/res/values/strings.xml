@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OneForDone</string>
+    <string name="widget_today_name">今天 · 任务</string>
+    <string name="widget_today_compact_name">今天 · 紧凑</string>
+    <string name="widget_month_name">月历</string>
+    <string name="widget_countdown_name">倒数日</string>
+    <string name="widget_habit_name">今日习惯</string>
+    <string name="widget_today_desc">在桌面查看并完成今天的任务</string>
+    <string name="widget_today_compact_desc">三件事，一眼看清</string>
+    <string name="widget_month_desc">月历与任务圆点，可切换月份</string>
+    <string name="widget_countdown_desc">最近的倒数日</string>
+    <string name="widget_habit_desc">一键打卡今日习惯</string>
+    <string name="widget_empty_today">今天没有待办，享受这一刻</string>
+    <string name="widget_empty_countdown">还没有倒数日</string>
+    <string name="widget_empty_habit">还没有习惯</string>
+    <string name="widget_loading">正在载入…</string>
+    <string name="channel_reminders">任务提醒</string>
+    <string name="channel_reminders_desc">到期任务与日程提醒</string>
+</resources>

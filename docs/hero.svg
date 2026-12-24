@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4772FA"/><stop offset="1" stop-color="#7C5CFF"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4F6FB"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="480" fill="url(#bg)"/>
+  <circle cx="1080" cy="60" r="180" fill="#FFFFFF" opacity="0.08"/>
+  <circle cx="120" cy="440" r="150" fill="#FFFFFF" opacity="0.08"/>
+  <!-- logo -->
+  <g transform="translate(90,110)">
+    <rect width="120" height="120" rx="30" fill="#FFFFFF"/>
+    <path d="M34 64 54 84 88 40" fill="none" stroke="#4772FA" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="92" cy="92" r="8" fill="#FFB000"/>
+  </g>
+  <text x="90" y="300" font-size="72" font-weight="700" fill="#FFFFFF">OneForDone</text>
+  <text x="92" y="348" font-size="25" fill="#E3EAFF">自托管任务清单 · One for done, all in one.</text>
+  <text x="92" y="392" font-size="21" fill="#C9D7FF">任务 · 清单 · 日历 · 习惯 · 专注 — 数据在你自己的服务器上</text>
+  <!-- app window mockup -->
+  <g transform="translate(620,70)">
+    <rect width="500" height="340" rx="18" fill="url(#card)"/>
+    <rect width="500" height="44" rx="18" fill="#EDF1FA"/>
+    <circle cx="28" cy="22" r="7" fill="#F05A4E"/><circle cx="52" cy="22" r="7" fill="#FFB000"/><circle cx="76" cy="22" r="7" fill="#22B8A6"/>
+    <rect x="24" y="68" width="120" height="248" rx="12" fill="#E8EEFF"/>
+    <rect x="40" y="88" width="88" height="14" rx="7" fill="#4772FA"/>
+    <rect x="40" y="120" width="72" height="12" rx="6" fill="#B9C8F5"/>
+    <rect x="40" y="148" width="80" height="12" rx="6" fill="#B9C8F5"/>
+    <rect x="40" y="176" width="64" height="12" rx="6" fill="#B9C8F5"/>
+    <g font-size="17" fill="#2B3350">
+      <circle cx="186" cy="92" r="10" fill="none" stroke="#22B8A6" stroke-width="3"/>
+      <path d="M181 92l4 4 7-8" fill="none" stroke="#22B8A6" stroke-width="3" stroke-linecap="round"/>
+      <text x="208" y="98" fill="#9AA3B8" text-decoration="line-through">写周报</text>
+      <circle cx="186" cy="136" r="10" fill="none" stroke="#C9CEDA" stroke-width="3"/>
+      <text x="208" y="142">预约牙医</text>
+      <circle cx="186" cy="180" r="10" fill="none" stroke="#C9CEDA" stroke-width="3"/>
+      <text x="208" y="186">跑步 5 公里</text>
+      <circle cx="186" cy="224" r="10" fill="none" stroke="#C9CEDA" stroke-width="3"/>
+      <text x="208" y="230">读《深度工作》第 3 章</text>
+    </g>
+    <rect x="176" y="262" width="300" height="38" rx="19" fill="#4772FA"/>
+    <text x="326" y="287" font-size="16" fill="#FFFFFF" text-anchor="middle">＋ 添加任务</text>
+  </g>
+</svg>

@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneForDone · 管理后台</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --text: #191919;
+    --muted: #6b7280;
+    --line: #e6e9f0;
+    --accent: #4772fa;
+    --accent-soft: #eef2ff;
+    --green: #129867;
+    --red: #d93b36;
+    --amber: #b26a00;
+    --shadow: 0 10px 30px rgba(25, 37, 68, .08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #111318;
+      --card: #191c23;
+      --text: #eef1f7;
+      --muted: #9aa3b2;
+      --line: #2a2f3a;
+      --accent: #7b96ff;
+      --accent-soft: #1d2540;
+      --green: #4bd39b;
+      --red: #ff7b76;
+      --amber: #f0b35b;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  button, input { font: inherit; }
+  button { cursor: pointer; }
+  [hidden] { display: none !important; }
+  .gate {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: radial-gradient(900px 500px at 20% 0%, rgba(71, 114, 250, .18), transparent 60%), var(--bg);
+  }
+  .gate-card {
+    width: min(380px, 100%);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 30px 28px 26px;
+    box-shadow: var(--shadow);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: var(--accent); color: #fff; font-weight: 800; font-size: 18px;
+  }
+  .brand b { display: block; font-size: 16px; letter-spacing: .2px; }
+  .brand span { color: var(--muted); font-size: 12px; }
+  .gate h1 { margin: 26px 0 6px; font-size: 22px; }
+  .gate p { margin: 0 0 20px; color: var(--muted); font-size: 13px; }
+  .field { display: grid; gap: 7px; margin-bottom: 14px; }
+  .field label { color: var(--muted); font-size: 12px; }
+  .input {
+    width: 100%; height: 40px; padding: 0 12px;
+    border: 1px solid var(--line); border-radius: 9px;
+    background: var(--bg); color: var(--text); outline: none;
+  }
+  .input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .btn {
+    height: 38px; padding: 0 15px; border-radius: 9px;
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.05); }
+  .btn.danger { color: var(--red); }
+  .btn.small { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 7px; }
+  .btn.block { width: 100%; height: 42px; }
+  .err { min-height: 20px; color: var(--red); font-size: 12px; }
+  .shell { max-width: 1320px; margin: 0 auto; padding: 22px 24px 48px; }
+  .top {
+    display: flex; align-items: center; gap: 14px;
+    padding: 8px 0 22px;
+  }
+  .top .brand { flex: 1; }
+  .status { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 16%, transparent); }
+  .tabs { display: flex; gap: 6px; margin: 6px 0 18px; }
+  .tab {
+    border: 0; background: transparent; color: var(--muted);
+    padding: 8px 12px; border-radius: 8px; font-weight: 600;
+  }
+  .tab.on { background: var(--accent-soft); color: var(--accent); }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px 18px; box-shadow: var(--shadow);
+  }
+  .card .k { color: var(--muted); font-size: 12px; }
+  .card .v { font-size: 26px; font-weight: 750; margin-top: 5px; letter-spacing: -.4px; }
+  .card .s { color: var(--muted); font-size: 12px; margin-top: 3px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin-top: 16px; overflow: hidden; box-shadow: var(--shadow); }
+  .panel-head { display: flex; align-items: center; gap: 10px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  .panel-head h2 { margin: 0; font-size: 15px; flex: 1; }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .toolbar .input { width: 250px; height: 34px; }
+  .table-wrap { overflow: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 880px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; background: color-mix(in srgb, var(--bg) 65%, transparent); }
+  tr:last-child td { border-bottom: 0; }
+  tr:hover td { background: color-mix(in srgb, var(--accent-soft) 48%, transparent); }
+  .user { display: flex; align-items: center; gap: 9px; min-width: 170px; }
+  .avatar {
+    width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 12px;
+  }
+  .muted { color: var(--muted); }
+  .pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .pill.ok { color: var(--green); background: color-mix(in srgb, var(--green) 13%, transparent); }
+  .pill.off { color: var(--red); background: color-mix(in srgb, var(--red) 12%, transparent); }
+  .pill.pro { color: var(--amber); background: color-mix(in srgb, var(--amber) 14%, transparent); }
+  .row-actions { display: flex; gap: 6px; justify-content: flex-end; }
+  .empty { padding: 40px 20px; text-align: center; color: var(--muted); }
+  .pager { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .entity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; padding: 14px 18px 18px; }
+  .entity { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; gap: 8px; }
+  .entity b { font-size: 13px; }
+  .entity span { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .modal-root { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 20px; background: rgba(10, 15, 30, .46); }
+  .modal { width: min(440px, 100%); background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 70px rgba(0,0,0,.3); overflow: hidden; }
+  .modal-head { display: flex; align-items: center; gap: 10px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+  .modal-head h3 { margin: 0; font-size: 16px; flex: 1; }
+  .modal-body { padding: 18px 20px 6px; }
+  .modal-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px 20px; }
+  .checks { display: flex; gap: 18px; flex-wrap: wrap; margin: 4px 0 10px; color: var(--muted); font-size: 13px; }
+  .checks label { display: flex; align-items: center; gap: 6px; }
+  .toast-root { position: fixed; right: 20px; bottom: 20px; display: grid; gap: 8px; z-index: 60; }
+  .toast { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 9px; padding: 10px 13px; box-shadow: var(--shadow); font-size: 13px; max-width: 360px; }
+  .toast.bad { border-left-color: var(--red); }
+  @media (max-width: 900px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .shell { padding: 16px 14px 36px; }
+    .top { flex-wrap: wrap; }
+    .toolbar .input { width: 100%; }
+    .panel-head { flex-wrap: wrap; }
+  }
+  @media (max-width: 520px) {
+    .cards { grid-template-columns: 1fr; }
+    .top .brand span { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <form class="gate-card" id="gateForm">
+    <div class="brand">
+      <div class="mark">✓</div>
+      <div><b>OneForDone</b><span>OneForDone Server · 管理后台</span></div>
+    </div>
+    <h1>管理员登录</h1>
+    <p>输入服务器启动时配置的 ADMIN_TOKEN。</p>
+    <div class="field">
+      <label for="token">管理员令牌</label>
+      <input class="input" id="token" type="password" autocomplete="current-password" placeholder="ADMIN_TOKEN" required>
+    </div>
+    <div class="err" id="gateErr"></div>
+    <button class="btn primary block" type="submit">进入后台</button>
+  </form>
+</div>
+
+<div class="shell" id="shell" hidden>
+  <header class="top">
+    <div class="brand">
+      <div class="mark">✓</div>
+      <div><b>OneForDone</b><span>OneForDone Server · 管理后台</span></div>
+    </div>
+    <div class="status"><i class="dot"></i><span id="statusText">已连接</span></div>
+    <button class="btn small" id="refreshBtn">刷新</button>
+    <button class="btn small" id="logoutBtn">退出</button>
+  </header>
+  <nav class="tabs">
+    <button class="tab on" data-tab="overview">概览</button>
+    <button class="tab" data-tab="users">用户管理</button>
+    <button class="tab" data-tab="ai">AI 服务</button>
+  </nav>
+
+  <section id="tab-overview">
+    <div class="cards" id="cards"></div>
+    <div class="panel">
+      <div class="panel-head"><h2>数据分布</h2><span class="muted" id="dbInfo"></span></div>
+      <div class="entity-grid" id="entities"></div>
+    </div>
+  </section>
+
+  <section id="tab-users" hidden>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>用户</h2>
+        <div class="toolbar">
+          <input class="input" id="search" placeholder="搜索用户名 / 邮箱 / 显示名">
+          <button class="btn small" id="searchBtn">搜索</button>
+          <button class="btn small primary" id="createBtn">新建用户</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>用户</th><th>邮箱</th><th>状态</th><th>任务</th><th>清单</th><th>习惯</th><th>创建时间</th><th style="text-align:right">操作</th>
+          </tr></thead>
+          <tbody id="userRows"></tbody>
+        </table>
+        <div class="empty" id="userEmpty" hidden>没有匹配的用户</div>
+      </div>
+      <div class="pager"><span id="pageInfo"></span><button class="btn small" id="prevBtn">上一页</button><button class="btn small" id="nextBtn">下一页</button></div>
+    </div>
+  </section>
+
+  <section id="tab-ai" hidden>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>AI 服务</h2>
+        <span class="muted" id="aiInfo">按优先级顺序调用，失败自动切换下一个</span>
+        <div class="toolbar"><button class="btn small primary" id="addAiBtn">添加 Provider</button></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>名称</th><th>模型</th><th>Base URL</th><th>API Key</th><th>优先级</th><th>状态</th><th>更新时间</th><th style="text-align:right">操作</th>
+          </tr></thead>
+          <tbody id="aiRows"></tbody>
+        </table>
+        <div class="empty" id="aiEmpty" hidden>还没有配置 AI 服务。添加一个 OpenAI 兼容的 /chat/completions 服务即可。</div>
+      </div>
+      <div class="panel-head" style="border-top:1px solid var(--line);border-bottom:0">
+        <span class="muted">提示：AI 只能提议操作，用户确认后才会执行；API Key 加密存储在服务器数据目录，页面只显示掩码。</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="modal-root" id="aiModalRoot" hidden>
+  <div class="modal">
+    <div class="modal-head"><h3 id="aiModalTitle">添加 AI Provider</h3><button class="btn small" id="aiModalClose">关闭</button></div>
+    <form id="aiForm">
+      <div class="modal-body">
+        <div class="field"><label for="fAiName">名称</label><input class="input" id="fAiName" autocomplete="off" placeholder="例如：主服务"></div>
+        <div class="field"><label for="fAiBase">Base URL</label><input class="input" id="fAiBase" autocomplete="off" placeholder="https://token.sensenova.cn/v1" required></div>
+        <div class="field"><label for="fAiKey">API Key <span class="muted" id="aiKeyHint"></span></label><input class="input" id="fAiKey" type="password" autocomplete="new-password"></div>
+        <div class="field"><label for="fAiModel">模型</label><input class="input" id="fAiModel" autocomplete="off" placeholder="deepseek-flash" required></div>
+        <div class="field"><label for="fAiPriority">优先级（数字越小越先调用）</label><input class="input" id="fAiPriority" type="number" min="0" max="999" value="0"></div>
+        <div class="checks"><label><input type="checkbox" id="fAiEnabled" checked> 启用</label></div>
+        <div class="err" id="aiFormErr"></div>
+      </div>
+      <div class="modal-foot"><button class="btn" type="button" id="aiModalCancel">取消</button><button class="btn primary" type="submit" id="aiSaveBtn">保存</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-root" id="modalRoot" hidden>
+  <div class="modal">
+    <div class="modal-head"><h3 id="modalTitle">新建用户</h3><button class="btn small" id="modalClose">关闭</button></div>
+    <form id="userForm">
+      <div class="modal-body">
+        <div class="field"><label for="fUsername">用户名</label><input class="input" id="fUsername" autocomplete="off" required></div>
+        <div class="field"><label for="fPassword">密码 <span id="passHint" class="muted"></span></label><input class="input" id="fPassword" type="password" autocomplete="new-password"></div>
+        <div class="field"><label for="fEmail">邮箱</label><input class="input" id="fEmail" type="email" autocomplete="off"></div>
+        <div class="field"><label for="fDisplay">显示名</label><input class="input" id="fDisplay" autocomplete="off"></div>
+        <div class="checks">
+          <label><input type="checkbox" id="fPro"> Pro</label>
+          <label><input type="checkbox" id="fDisabled"> 禁用登录</label>
+        </div>
+        <div class="err" id="formErr"></div>
+      </div>
+      <div class="modal-foot"><button class="btn" type="button" id="modalCancel">取消</button><button class="btn primary" type="submit" id="saveBtn">保存</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-root" id="toastRoot"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmtBytes = (n) => {
+    n = Number(n) || 0;
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+    if (n < 1024 * 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + " MB";
+    return (n / 1024 / 1024 / 1024).toFixed(2) + " GB";
+  };
+  const fmtTime = (ms) => {
+    if (!ms) return "-";
+    const d = new Date(Number(ms));
+    if (Number.isNaN(d.getTime())) return "-";
+    return d.toLocaleString("zh-CN", { hour12: false });
+  };
+  const fmtDate = (ms) => {
+    if (!ms) return "-";
+    const d = new Date(Number(ms));
+    if (Number.isNaN(d.getTime())) return "-";
+    return d.toLocaleDateString("zh-CN");
+  };
+  let token = sessionStorage.getItem("onefordone.admin.token") || "";
+  let page = 0;
+  const limit = 50;
+  let total = 0;
+  let editing = null;
+  let editingAi = null;
+  let refreshTimer = null;
+
+  async function api(path, opts = {}) {
+    const headers = { ...(opts.headers || {}) };
+    if (token) headers["X-Admin-Token"] = token;
+    if (opts.body != null) headers["Content-Type"] = "application/json";
+    const res = await fetch(path, {
+      method: opts.method || "GET",
+      headers,
+      body: opts.body != null ? JSON.stringify(opts.body) : undefined,
+    });
+    let data = null;
+    try { data = await res.json(); } catch { data = null; }
+    if (res.status === 401) {
+      showGate("管理员令牌不正确或已失效");
+      throw new Error("unauthorized");
+    }
+    if (!res.ok) throw new Error((data && (data.message || data.error)) || ("HTTP " + res.status));
+    return data;
+  }
+
+  function toast(msg, bad = false) {
+    const el = document.createElement("div");
+    el.className = "toast" + (bad ? " bad" : "");
+    el.textContent = msg;
+    $("#toastRoot").appendChild(el);
+    setTimeout(() => el.remove(), 3600);
+  }
+
+  function showGate(message = "") {
+    $("#shell").hidden = true;
+    $("#gate").hidden = false;
+    $("#gateErr").textContent = message;
+    if (refreshTimer) clearInterval(refreshTimer);
+    refreshTimer = null;
+    setTimeout(() => $("#token").focus(), 30);
+  }
+
+  async function enter() {
+    $("#gateErr").textContent = "";
+    try {
+      await loadOverview();
+      $("#gate").hidden = true;
+      $("#shell").hidden = false;
+      await Promise.all([loadOverview(), loadUsers(), loadAiProviders()]);
+      startRefresh();
+    } catch (err) {
+      if (err.message !== "unauthorized") $("#gateErr").textContent = err.message;
+    }
+  }
+
+  async function loadOverview() {
+    const data = await api("/api/admin/overview");
+    const u = data.users || {};
+    $("#cards").innerHTML = [
+      ["用户总数", u.total, `禁用 ${u.disabled || 0} · Pro ${u.pro || 0}`],
+      ["7 日新增", u.new7d, `在线会话 ${data.sessions || 0}`],
+      ["任务", (data.entities || []).find((x) => x.type === "task")?.count || 0, `数据实体 ${(data.entities || []).reduce((n, x) => n + x.count, 0)}`],
+      ["附件", fmtBytes(data.attachments?.bytes), `${data.attachments?.count || 0} 个文件`],
+    ].map(([k, v, s]) => `<div class="card"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div><div class="s">${esc(s)}</div></div>`).join("");
+    $("#entities").innerHTML = (data.entities || []).length
+      ? data.entities.map((x) => `<div class="entity"><b>${esc(x.type)}</b><span>${esc(x.count)}</span></div>`).join("")
+      : `<div class="empty">暂无数据</div>`;
+    $("#dbInfo").textContent = `数据库 ${fmtBytes(data.database?.bytes)} · v${data.version} · 运行 ${Math.round((data.uptimeSeconds || 0) / 60)} 分钟`;
+    $("#statusText").textContent = `已连接 · ${new Date().toLocaleTimeString("zh-CN", { hour12: false })}`;
+    return data;
+  }
+
+  async function loadUsers() {
+    const q = $("#search").value.trim();
+    const data = await api(`/api/admin/users?limit=${limit}&offset=${page * limit}&q=${encodeURIComponent(q)}`);
+    total = data.total || 0;
+    const rows = data.users || [];
+    $("#userRows").innerHTML = rows.map((u) => `
+      <tr>
+        <td><div class="user"><div class="avatar">${esc((u.displayName || u.username || "?").slice(0, 1).toUpperCase())}</div><div><b>${esc(u.displayName || u.username)}</b><div class="muted">${esc(u.username)}</div></div></div></td>
+        <td>${u.email ? esc(u.email) : '<span class="muted">未绑定</span>'}</td>
+        <td><span class="pill ${u.disabled ? "off" : "ok"}">${u.disabled ? "已禁用" : "正常"}</span>${u.pro ? ' <span class="pill pro">Pro</span>' : ""}</td>
+        <td>${u.taskCount}</td><td>${u.projectCount}</td><td>${u.habitCount}</td>
+        <td>${fmtDate(u.createdTime)}</td>
+        <td><div class="row-actions">
+          <button class="btn small" data-edit="${esc(u.id)}">编辑</button>
+          <button class="btn small" data-reset="${esc(u.id)}">重置密码</button>
+          <button class="btn small" data-toggle="${esc(u.id)}" data-disabled="${u.disabled ? "1" : "0"}">${u.disabled ? "启用" : "禁用"}</button>
+          <button class="btn small danger" data-delete="${esc(u.id)}">删除</button>
+        </div></td>
+      </tr>`).join("");
+    $("#userEmpty").hidden = rows.length > 0;
+    $("#pageInfo").textContent = total ? `第 ${page + 1} 页 · 共 ${total} 个用户` : "暂无用户";
+    $("#prevBtn").disabled = page <= 0;
+    $("#nextBtn").disabled = (page + 1) * limit >= total;
+    return data;
+  }
+
+  async function loadAiProviders() {
+    const data = await api("/api/admin/ai/providers");
+    const rows = data.providers || [];
+    $("#aiRows").innerHTML = rows.map((p) => `
+      <tr>
+        <td><b>${esc(p.name)}</b></td>
+        <td>${esc(p.model)}</td>
+        <td><span class="muted">${esc(p.baseUrl)}</span></td>
+        <td><span class="muted">${esc(p.keyMask || "未设置")}</span></td>
+        <td>${esc(p.priority)}</td>
+        <td><span class="pill ${p.enabled ? "ok" : "off"}">${p.enabled ? "启用" : "停用"}</span></td>
+        <td>${fmtTime(p.updatedTime)}</td>
+        <td><div class="row-actions">
+          <button class="btn small" data-aitest="${esc(p.id)}">测试</button>
+          <button class="btn small" data-aiedit="${esc(p.id)}">编辑</button>
+          <button class="btn small" data-aitoggle="${esc(p.id)}" data-enabled="${p.enabled ? "1" : "0"}">${p.enabled ? "停用" : "启用"}</button>
+          <button class="btn small danger" data-aidel="${esc(p.id)}">删除</button>
+        </div></td>
+      </tr>`).join("");
+    $("#aiEmpty").hidden = rows.length > 0;
+    $("#aiInfo").textContent = rows.length
+      ? `共 ${rows.length} 个 · 启用 ${rows.filter((p) => p.enabled).length} 个 · 按优先级顺序调用，失败自动切换`
+      : "按优先级顺序调用，失败自动切换";
+    return data;
+  }
+
+  function openAiModal(provider = null) {
+    editingAi = provider;
+    $("#aiModalTitle").textContent = provider ? "编辑 AI Provider" : "添加 AI Provider";
+    $("#fAiName").value = provider ? provider.name : "";
+    $("#fAiBase").value = provider ? provider.baseUrl : "https://token.sensenova.cn/v1";
+    $("#fAiKey").value = "";
+    $("#fAiKey").placeholder = provider ? "留空表示不修改（当前 " + (provider.keyMask || "") + "）" : "粘贴 API Key";
+    $("#fAiKey").required = !provider;
+    $("#fAiModel").value = provider ? provider.model : "deepseek-flash";
+    $("#fAiPriority").value = provider ? provider.priority : 0;
+    $("#fAiEnabled").checked = provider ? !!provider.enabled : true;
+    $("#aiFormErr").textContent = "";
+    $("#aiModalRoot").hidden = false;
+    setTimeout(() => $("#fAiName").focus(), 30);
+  }
+
+  function closeAiModal() {
+    $("#aiModalRoot").hidden = true;
+    editingAi = null;
+  }
+
+  async function saveAiProvider(e) {
+    e.preventDefault();
+    const body = {
+      name: $("#fAiName").value.trim(),
+      baseUrl: $("#fAiBase").value.trim(),
+      model: $("#fAiModel").value.trim(),
+      priority: Number($("#fAiPriority").value) || 0,
+      enabled: $("#fAiEnabled").checked,
+    };
+    const key = $("#fAiKey").value.trim();
+    if (key) body.apiKey = key;
+    $("#aiFormErr").textContent = "";
+    $("#aiSaveBtn").disabled = true;
+    try {
+      const wasEditing = !!editingAi;
+      if (wasEditing) await api(`/api/admin/ai/providers/${encodeURIComponent(editingAi.id)}`, { method: "PATCH", body });
+      else await api("/api/admin/ai/providers", { method: "POST", body });
+      closeAiModal();
+      await loadAiProviders();
+      toast(wasEditing ? "AI Provider 已更新" : "AI Provider 已添加");
+    } catch (err) {
+      $("#aiFormErr").textContent = err.message;
+    } finally {
+      $("#aiSaveBtn").disabled = false;
+    }
+  }
+
+  function openUserModal(user = null) {
+    editing = user;
+    $("#modalTitle").textContent = user ? "编辑用户" : "新建用户";
+    $("#fUsername").value = user ? user.username : "";
+    $("#fUsername").disabled = !!user;
+    $("#fPassword").value = "";
+    $("#fPassword").required = !user;
+    $("#passHint").textContent = user ? "留空表示不修改" : "至少 6 位";
+    $("#fEmail").value = user ? user.email || "" : "";
+    $("#fDisplay").value = user ? user.displayName || "" : "";
+    $("#fPro").checked = !!(user && user.pro);
+    $("#fDisabled").checked = !!(user && user.disabled);
+    $("#formErr").textContent = "";
+    $("#modalRoot").hidden = false;
+    setTimeout(() => (user ? $("#fPassword") : $("#fUsername")).focus(), 30);
+  }
+
+  function closeUserModal() {
+    $("#modalRoot").hidden = true;
+    editing = null;
+  }
+
+  async function saveUser(e) {
+    e.preventDefault();
+    const body = {
+      displayName: $("#fDisplay").value.trim(),
+      email: $("#fEmail").value.trim(),
+      pro: $("#fPro").checked,
+      disabled: $("#fDisabled").checked,
+    };
+    const password = $("#fPassword").value;
+    if (password) body.password = password;
+    if (!editing) body.username = $("#fUsername").value.trim();
+    $("#saveBtn").disabled = true;
+    const wasEditing = !!editing;
+    try {
+      if (editing) await api(`/api/admin/users/${encodeURIComponent(editing.id)}`, { method: "PATCH", body });
+      else await api("/api/admin/users", { method: "POST", body });
+      closeUserModal();
+      await Promise.all([loadOverview(), loadUsers()]);
+      toast(wasEditing ? "用户已更新" : "用户已创建");
+    } catch (err) {
+      $("#formErr").textContent = err.message;
+    } finally {
+      $("#saveBtn").disabled = false;
+    }
+  }
+
+  function startRefresh() {
+    if (refreshTimer) clearInterval(refreshTimer);
+    refreshTimer = setInterval(() => {
+      if (document.hidden || $("#shell").hidden) return;
+      Promise.all([loadOverview(), loadUsers(), loadAiProviders()]).catch(() => {});
+    }, 30000);
+  }
+
+  $("#gateForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    token = $("#token").value.trim();
+    sessionStorage.setItem("onefordone.admin.token", token);
+    enter();
+  });
+
+  $("#logoutBtn").addEventListener("click", () => {
+    token = "";
+    sessionStorage.removeItem("onefordone.admin.token");
+    showGate("");
+  });
+
+  $("#refreshBtn").addEventListener("click", () => {
+    Promise.all([loadOverview(), loadUsers(), loadAiProviders()]).then(() => toast("已刷新")).catch((e) => toast(e.message, true));
+  });
+
+  $$(".tab").forEach((tab) => tab.addEventListener("click", () => {
+    $$(".tab").forEach((x) => x.classList.toggle("on", x === tab));
+    $("#tab-overview").hidden = tab.dataset.tab !== "overview";
+    $("#tab-users").hidden = tab.dataset.tab !== "users";
+    $("#tab-ai").hidden = tab.dataset.tab !== "ai";
+    if (tab.dataset.tab === "ai") loadAiProviders().catch((e) => toast(e.message, true));
+  }));
+
+  $("#searchBtn").addEventListener("click", () => { page = 0; loadUsers().catch((e) => toast(e.message, true)); });
+  $("#search").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { page = 0; loadUsers().catch((err) => toast(err.message, true)); }
+  });
+  $("#prevBtn").addEventListener("click", () => { if (page > 0) { page -= 1; loadUsers().catch((e) => toast(e.message, true)); } });
+  $("#nextBtn").addEventListener("click", () => { if ((page + 1) * limit < total) { page += 1; loadUsers().catch((e) => toast(e.message, true)); } });
+  $("#createBtn").addEventListener("click", () => openUserModal());
+  $("#modalClose").addEventListener("click", closeUserModal);
+  $("#modalCancel").addEventListener("click", closeUserModal);
+  $("#modalRoot").addEventListener("click", (e) => { if (e.target === $("#modalRoot")) closeUserModal(); });
+  $("#userForm").addEventListener("submit", saveUser);
+
+  $("#addAiBtn").addEventListener("click", () => openAiModal());
+  $("#aiModalClose").addEventListener("click", closeAiModal);
+  $("#aiModalCancel").addEventListener("click", closeAiModal);
+  $("#aiModalRoot").addEventListener("click", (e) => { if (e.target === $("#aiModalRoot")) closeAiModal(); });
+  $("#aiForm").addEventListener("submit", saveAiProvider);
+
+  $("#aiRows").addEventListener("click", async (e) => {
+    const edit = e.target.closest("[data-aiedit]");
+    const test = e.target.closest("[data-aitest]");
+    const toggle = e.target.closest("[data-aitoggle]");
+    const del = e.target.closest("[data-aidel]");
+    try {
+      if (edit) {
+        const data = await loadAiProviders();
+        const provider = (data.providers || []).find((p) => p.id === edit.dataset.aiedit);
+        if (provider) openAiModal(provider);
+      } else if (test) {
+        const btn = test;
+        const old = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "测试中…";
+        try {
+          const r = await api(`/api/admin/ai/providers/${encodeURIComponent(test.dataset.aitest)}/test`, { method: "POST" });
+          toast(`连接成功 · ${r.latencyMs}ms · ${r.model}`);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = old;
+        }
+      } else if (toggle) {
+        await api(`/api/admin/ai/providers/${encodeURIComponent(toggle.dataset.aitoggle)}`, { method: "PATCH", body: { enabled: toggle.dataset.enabled !== "1" } });
+        await loadAiProviders();
+        toast(toggle.dataset.enabled === "1" ? "已停用" : "已启用");
+      } else if (del) {
+        if (!confirm("确定删除这个 AI Provider？")) return;
+        await api(`/api/admin/ai/providers/${encodeURIComponent(del.dataset.aidel)}`, { method: "DELETE" });
+        await loadAiProviders();
+        toast("已删除");
+      }
+    } catch (err) {
+      toast(err.message, true);
+    }
+  });
+
+  $("#userRows").addEventListener("click", async (e) => {
+    const edit = e.target.closest("[data-edit]");
+    const reset = e.target.closest("[data-reset]");
+    const toggle = e.target.closest("[data-toggle]");
+    const del = e.target.closest("[data-delete]");
+    try {
+      if (edit) {
+        const data = await api(`/api/admin/users/${encodeURIComponent(edit.dataset.edit)}`);
+        openUserModal(data.user);
+      } else if (reset) {
+        const pwd = prompt("输入新密码（至少 6 位）");
+        if (!pwd) return;
+        await api(`/api/admin/users/${encodeURIComponent(reset.dataset.reset)}`, { method: "PATCH", body: { password: pwd } });
+        toast("密码已重置，旧会话已失效");
+      } else if (toggle) {
+        await api(`/api/admin/users/${encodeURIComponent(toggle.dataset.toggle)}`, { method: "PATCH", body: { disabled: toggle.dataset.disabled !== "1" } });
+        await Promise.all([loadOverview(), loadUsers()]);
+        toast(toggle.dataset.disabled === "1" ? "用户已启用" : "用户已禁用");
+      } else if (del) {
+        if (!confirm("将永久删除该用户及其全部数据、附件，确定继续？")) return;
+        await api(`/api/admin/users/${encodeURIComponent(del.dataset.delete)}`, { method: "DELETE" });
+        await Promise.all([loadOverview(), loadUsers()]);
+        toast("用户已删除");
+      }
+    } catch (err) {
+      toast(err.message, true);
+    }
+  });
+
+  if (token) enter(); else showGate("");
+})();
+</script>
+</body>
+</html>

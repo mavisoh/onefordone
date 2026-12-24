@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#4772FA</color>
+    <color name="accent_dark">#3D63DD</color>
+    <color name="ink">#191919</color>
+    <color name="bg_light">#F5F6F8</color>
+    <color name="bg_dark">#121212</color>
+    <color name="splash_bg">#4772FA</color>
+    <color name="priority_low">#FAA80C</color>
+    <color name="priority_high">#E13E39</color>
+    <color name="launcher_bg">#4772FA</color>
+</resources>

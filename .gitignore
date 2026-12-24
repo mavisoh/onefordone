@@ -1,0 +1,39 @@
+# 构建产物 / 发布包（走 GitHub Releases，不进仓库）
+dist/
+*.apk
+*.aab
+*.exe
+*.dll
+
+# 依赖与构建缓存
+node_modules/
+.gradle/
+build/
+app/bin/
+app/obj/
+app/vendor/
+
+# 环境与密钥
+.env
+.env.*
+!.env.example
+signing/
+*.keystore
+*.jks
+*.pem
+*.key
+
+# 运行时数据
+data/
+server/data/
+*.db
+*.db-wal
+*.db-shm
+secret.key
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OneForDone — 自托管任务清单</title>
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/app.css" />
+<link rel="stylesheet" href="css/team-ai.css" />
+<link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+<div class="app" id="app">
+
+  <nav class="rail" id="rail" aria-label="主导航"></nav>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-scroll" id="sidebarScroll"></div>
+    <div class="sidebar-foot" id="sidebarFoot"></div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="titlebar" id="titlebar">
+      <div class="titlebar-left" id="titlebarLeft"></div>
+      <div class="titlebar-drag"></div>
+      <div class="winbtns">
+        <button class="winbtn" data-win="min" title="最小化"><svg width="11" height="11" viewBox="0 0 11 11"><path d="M2 8.5h7" stroke="currentColor" stroke-width="1" fill="none"/></svg></button>
+        <button class="winbtn" data-win="max" title="最大化"><svg width="11" height="11" viewBox="0 0 11 11"><rect x="2.5" y="2.5" width="6" height="6" stroke="currentColor" stroke-width="1" fill="none"/></svg></button>
+        <button class="winbtn winbtn-close" data-win="close" title="关闭"><svg width="11" height="11" viewBox="0 0 11 11"><path d="M2.5 2.5l6 6M8.5 2.5l-6 6" stroke="currentColor" stroke-width="1" fill="none"/></svg></button>
+      </div>
+    </header>
+    <div class="view" id="view"></div>
+  </main>
+
+  <aside class="detail" id="detail" hidden></aside>
+
+</div>
+
+<div class="modal-root" id="modalRoot"></div>
+<div class="toast-root" id="toastRoot"></div>
+<div class="celebrate" id="celebrate" hidden>
+  <div class="celebrate-card">
+    <div class="celebrate-emoji">🎉</div>
+    <div class="celebrate-title">全部完成！</div>
+    <div class="celebrate-sub">休息一下，或者开启一个专注吧</div>
+  </div>
+</div>
+
+<script src="assets/icons.js"></script>
+<script src="assets/habit-stat-icons.js"></script>
+<script src="assets/holidays.js"></script>
+<script src="js/lunar.js"></script>
+<script src="js/store.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/app.js"></script>
+<script src="js/calendar-dock.js"></script>
+<script src="js/desktop.js"></script>
+</body>
+</html>

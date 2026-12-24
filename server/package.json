@@ -1,0 +1,23 @@
+{
+  "name": "onefordone-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OneForDone — 自托管任务清单后端：账号、多端同步、任务/清单/习惯/专注/提醒",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/index.mjs",
+    "dev": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env --watch src/index.mjs",
+    "cli": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env src/cli.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.3.1",
+    "@fastify/helmet": "^13.2.0",
+    "fastify": "^5.12.7",
+    "ws": "^8.22.1"
+  },
+  "license": "AGPL-3.0-only"
+}
